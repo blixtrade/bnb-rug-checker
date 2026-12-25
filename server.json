@@ -1,0 +1,24 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.blixtrade/bnb-rug-checker",
+  "title": "BNB Smart Chain (BSC) Rug Checker MCP Server",
+  "description": "Zero-API-key BNB Smart Chain (BEP-20), PancakeSwap & Four.meme rug pull & honeypot scanner + MCP server.",
+  "version": "1.1.0",
+  "websiteUrl": "https://blixtrade.github.io/bnb-rug-checker/",
+  "repository": {
+    "url": "https://github.com/blixtrade/bnb-rug-checker",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "bnb-rug-checker",
+      "version": "1.1.0",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

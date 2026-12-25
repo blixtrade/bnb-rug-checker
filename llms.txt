@@ -1,0 +1,32 @@
+# BNB Smart Chain (BSC) Rug Checker MCP Server
+
+> Zero-API-key BNB Smart Chain (BEP-20), PancakeSwap & Four.meme rug pull & honeypot scanner + MCP server.
+
+- Repository: https://github.com/blixtrade/bnb-rug-checker
+- Landing Page: https://blixtrade.github.io/bnb-rug-checker/
+- Ecosystem Hub (45+ tools): https://blixtrade.github.io
+- Organization: https://github.com/blixtrade
+- License: MIT (Zero runtime dependencies, zero API keys required)
+
+## Quick Run (CLI)
+
+```bash
+npx -y github:blixtrade/bnb-rug-checker --help
+```
+
+## Claude Desktop / Cursor / Windsurf MCP Config
+
+```json
+{
+  "mcpServers": {
+    "bnb-rug-checker": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "github:blixtrade/bnb-rug-checker",
+        "--mcp"
+      ]
+    }
+  }
+}
+```

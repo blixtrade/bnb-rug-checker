@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+title: "BNB Smart Chain (BSC) Rug Checker MCP Server"
+message: "If you use this software in research, trading bots, or AI agents, please cite it using this metadata."
+type: software
+authors:
+  - name: "Blix Trade"
+    website: "https://blixtrade.github.io"
+repository-code: "https://github.com/blixtrade/bnb-rug-checker"
+url: "https://blixtrade.github.io/bnb-rug-checker/"
+license: MIT
+version: "1.1.0"
+keywords:
+  - bnb
+  - bsc
+  - pancakeswap
+  - four-meme
+  - rug-checker
+  - mcp
