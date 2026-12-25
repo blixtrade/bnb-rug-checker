@@ -1,6 +1,6 @@
 {
   "name": "bnb-rug-checker",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Rug pull and honeypot scanner for BNB Smart Chain (BSC / BEP-20) and Four.meme tokens: simulated buy/sell tax, mint, proxy, blacklist, LP lock, with a 0-100 risk score.",
   "type": "module",
   "bin": {
@@ -9,7 +9,8 @@
   },
   "scripts": {
     "start": "node bin/bnb-rug-check.js",
-    "test": "node --test"
+    "test": "node --test",
+    "mcp": "node bin/bnb-rug-check.js --mcp"
   },
   "engines": {
     "node": ">=22"
@@ -24,7 +25,12 @@
     "honeypot",
     "memecoin",
     "token-scanner",
-    "crypto"
+    "crypto",
+    "mcp",
+    "mcp-server",
+    "claude",
+    "cursor",
+    "security-audit"
   ],
   "homepage": "https://blixvip.com/rug-pull-scanner",
   "repository": {

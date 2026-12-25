@@ -1,68 +1,85 @@
-# BNB Rug Checker (BSC / BEP-20)
+# BNB Smart Chain (BSC) Rug Checker & MCP Server
 
-Zero-dependency rug pull and honeypot scanner for **BNB Smart Chain (BSC / Chain ID 56)**, PancakeSwap, and Four.meme tokens. Runs live buy/sell tax simulation, contract security audits, LP lock verification, and direct BSC RPC bytecode checks to produce a **0–100 risk score**.
+Zero-dependency, zero-API-key rug pull & honeypot scanner + **native MCP server** for **BNB Smart Chain (Chain ID `56`)** — BEP-20, **PancakeSwap**, and **Four.meme** tokens. Combines Honeypot.is round-trip buy/sell simulation, GoPlus contract & holder analysis, DexScreener liquidity, named BSC LP locker detection (`PinkLock`, `UNCX / Unicrypt`, `Mudra`, `TeamFinance`, `Burn`), and multi-RPC bytecode/proxy inspection.
 
-[![GitHub stars](https://img.shields.io/github/stars/blixtrade/bnb-rug-checker?style=flat&color=f0b90b)](https://github.com/blixtrade/bnb-rug-checker/stargazers) ![Node 22+](https://img.shields.io/badge/node-%E2%89%A522-5FA04E?logo=node.js&logoColor=white) ![Dependencies: 0](https://img.shields.io/badge/dependencies-0-2ea44f) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![CI](https://github.com/blixtrade/bnb-rug-checker/actions/workflows/test.yml/badge.svg)](https://github.com/blixtrade/bnb-rug-checker/actions/workflows/test.yml)
+[![GitHub stars](https://img.shields.io/github/stars/blixtrade/bnb-rug-checker?style=flat&color=f3ba2f)](https://github.com/blixtrade/bnb-rug-checker/stargazers) ![Node 22+](https://img.shields.io/badge/node-%E2%89%A522-5FA04E?logo=node.js&logoColor=white) ![Dependencies: 0](https://img.shields.io/badge/dependencies-0-2ea44f) ![MCP Ready](https://img.shields.io/badge/MCP-ready-7c3aed) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![CI](https://github.com/blixtrade/bnb-rug-checker/actions/workflows/test.yml/badge.svg)](https://github.com/blixtrade/bnb-rug-checker/actions/workflows/test.yml)
 
 <p align="center">
   <img src="assets/demo.svg" alt="bnb-rug-checker terminal demo" width="820">
 </p>
 
-> Part of the free open-source **[Blix Trade](https://github.com/blixtrade)** toolkit. Need live multi-chain alerts, wallet tracking, and 0% fee trading? Check out **[BLIX](https://blixvip.com/rug-pull-scanner?utm_source=github&utm_medium=readme&utm_campaign=bnb-rug-checker)**.
+## What it catches on BSC
 
-## What it checks (no API keys needed)
+- **Live buy/sell honeypot simulation** + gas-griefing anomaly detection (`sellGas > 2.5× buyGas`) and zero-sell 24h trap detection
+- **Four.meme & PancakeSwap awareness** — flags pre-graduation Four.meme bonding curves and named LP lockers (`PinkLock V1/V2`, `UNCX BSC`, `Mudra`, `TeamFinance`, burn addresses)
+- **BEP-20 contract traps** — hidden owner, `owner_change_balance`, reclaimable ownership, modifiable taxes, modifiable anti-whale/max-tx limits, external calls on transfer, `SELFDESTRUCT`
+- **Multi-RPC failover & proxy slots** — inspects EIP-1967 implementation/beacon, EIP-1822 UUPS, and EIP-1167 minimal proxy clones across 3 fallback BSC RPCs
+- **CI, batch & team workflows** — `--batch-file`, `--concurrency`, `--json`, `--csv`, `--md`, standalone dark `--html report.html`, Discord `--webhook`, `--fail-on <n>`, and `--mcp`
 
-- **Live Honeypot Simulation** (Honeypot.is v2 + GoPlus BSC): simulates an actual buy and sell to catch sell blocks, hidden fees, and high slippage traps.
-- **Buy / Sell / Modifiable Taxes**: flags >3% / >=10% / >=25% sell taxes and owner-modifiable tax functions.
-- **Contract Backdoors**: unverified source code, upgradeable proxies (EIP-1967 + GoPlus), mint functions, `owner_change_balance`, ownership reclaim, hidden owners, blacklist, transfer pause, and `SELFDESTRUCT` opcode scanning directly on BSC RPC bytecode.
-- **Holder & LP Lock Health**: top-10 wallet concentration (excluding contracts/burn), creator allocation, and LP lock/burn percentage.
-- **Liquidity & Four.meme Detection**: deepest PancakeSwap / Four.meme pool USD liquidity, pool age, and 24h zero-sell honeypot detection.
-- **Bot/CI Exit Gating**: exits with code `2` whenever a token scores `>= --fail-on` (default `60`), plus `--json` and `--csv` output.
-
-## Quick start
+## Quick start (CLI)
 
 Requires **Node.js 22+**. Zero dependencies, zero API keys.
 
 ```bash
-git clone https://github.com/blixtrade/bnb-rug-checker.git
-cd bnb-rug-checker
-node bin/bnb-rug-check.js 0x0E09FaBB73Bd3Ade0a17ECC321fD13a19e81cE82
+# Run directly without cloning
+npx -y github:blixtrade/bnb-rug-checker 0x0E09FaBB73Bd3Ade0a17ECC321fD13a19e81cE82
+
+# Save a standalone shareable dark HTML audit report
+npx -y github:blixtrade/bnb-rug-checker 0x0E09FaBB73Bd3Ade0a17ECC321fD13a19e81cE82 --html bsc-audit.html
+
+# Batch scan a watchlist, emit Markdown, and alert Discord if any token >= 60
+npx -y github:blixtrade/bnb-rug-checker --batch-file bsc-tokens.txt --md --fail-on 60 \
+  --webhook https://discord.com/api/webhooks/YOUR_ID/YOUR_TOKEN
 ```
 
-Batch scan multiple BEP-20 contracts and export CSV or JSON:
+## Use as an MCP Server (Claude Desktop / Cursor / Claude Code)
 
-```bash
-node bin/bnb-rug-check.js 0x0E09FaBB73Bd3Ade0a17ECC321fD13a19e81cE82 0x55d398326f99059fF775485246999027B3197955 --csv
-node bin/bnb-rug-check.js 0x0E09FaBB73Bd3Ade0a17ECC321fD13a19e81cE82 --json --fail-on 40
+```json
+{
+  "mcpServers": {
+    "bnb-rug-checker": {
+      "command": "npx",
+      "args": ["-y", "github:blixtrade/bnb-rug-checker", "--mcp"]
+    }
+  }
+}
 ```
 
-## Programmatic API (JS / TypeScript)
+Tools exposed: `check_bnb_token` and `batch_check_bnb_tokens`.
+
+## Programmatic API
 
 ```js
-import { check } from "bnb-rug-checker";
+import { check, toHtml, toMarkdown } from "bnb-rug-checker";
 
 const report = await check("0x0E09FaBB73Bd3Ade0a17ECC321fD13a19e81cE82");
-console.log(report.score, report.verdict, report.taxes, report.findings);
+console.log(report.score, report.verdict, report.taxes);
 ```
 
 ## CLI options
 
 | Flag | Description |
 |---|---|
-| `--json` | Output full structured JSON report |
-| `--csv` | Output RFC 4180 CSV summary |
-| `--fail-on <n>` | Exit with code `2` if score `>= n` (default `60`) |
-| `--rpc <url>` | Custom BSC JSON-RPC URL (or set `BSC_RPC_URL`) |
-| `--version`, `-v` | Print package version |
+| `--batch-file <path>` | Read BSC contract addresses from file (one per line, `#` comments ignored) |
+| `--concurrency <1-10>` | Parallel scans in batch mode (default `3`) |
+| `--rpc <url>` | Custom BSC RPC URL (overrides built-in 3-RPC failover pool; or `BSC_RPC_URL`) |
+| `--json` / `--csv` / `--md` | Structured JSON, RFC 4180 CSV, or Markdown report |
+| `--html <path>` | Write standalone dark HTML audit report (`-` for stdout) |
+| `--webhook <url>` | POST Discord embed or JSON alert when any token scores `>= --fail-on` |
+| `--fail-on <0-100>` | Exit code `2` if risk score `>= n` (default `60`) |
+| `--mcp` | Start zero-key MCP stdio server |
 
 ## Blix Trade Rug Checker Suite
 
 | Repo | Coverage |
 |---|---|
+| [**multichain-rug-checker**](https://github.com/blixtrade/multichain-rug-checker) | Universal 16-chain rug scanner & MCP server (ETH, BNB, Base, Arb, Robinhood, Solana, Sui, TON & more) |
 | [**solana-rug-checker**](https://github.com/blixtrade/solana-rug-checker) | Solana & pump.fun rug checker (mint/freeze, Token-2022, RugCheck, DexScreener) |
-| **bnb-rug-checker** *(this repo)* | BNB Smart Chain (BSC / BEP-20) & Four.meme honeypot and rug scanner |
-| [**robinhood-rug-checker**](https://github.com/blixtrade/robinhood-rug-checker) | Robinhood Chain (Mainnet 4663 & Testnet 46630) on-chain bytecode & rug scanner |
-| [**base-rug-checker**](https://github.com/blixtrade/base-rug-checker) | Base (Chain ID 8453) Clanker, Aerodrome & Uniswap rug scanner |
-| [**eth-rug-checker**](https://github.com/blixtrade/eth-rug-checker) | Ethereum Mainnet (ERC-20) Uniswap honeypot & rug scanner |
-| [**multichain-rug-checker**](https://github.com/blixtrade/multichain-rug-checker) | Universal 15-chain rug scanner (ETH, BNB, Base, Arbitrum, Polygon, Avalanche, Robinhood, Solana, Sui, TON & more) |
+| **bnb-rug-checker** *(this repo)* | BNB Smart Chain (BSC / BEP-20) & Four.meme honeypot & rug scanner + MCP |
+| [**base-rug-checker**](https://github.com/blixtrade/base-rug-checker) | Base (Chain ID 8453) Clanker, Virtuals, Aerodrome & Uniswap rug scanner + MCP |
+| [**eth-rug-checker**](https://github.com/blixtrade/eth-rug-checker) | Ethereum Mainnet (ERC-20) Uniswap honeypot & rug scanner + MCP |
+| [**robinhood-rug-checker**](https://github.com/blixtrade/robinhood-rug-checker) | Robinhood Chain (Mainnet 4663 & Testnet 46630) on-chain bytecode & rug scanner + MCP |
 
+## Contributing & License
+
+Run offline tests with `npm test`. See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md). MIT Licensed.
