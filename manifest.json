@@ -1,0 +1,40 @@
+{
+  "manifest_version": "0.3",
+  "name": "bnb-rug-checker",
+  "display_name": "BNB Chain Rug Checker MCP",
+  "version": "1.1.0",
+  "description": "Zero-key BNB Chain (BSC) & Four.meme rug pull, honeypot & tax scanner MCP server.",
+  "author": {
+    "name": "Blix Trade",
+    "url": "https://blixvip.com"
+  },
+  "homepage": "https://blixtrade.github.io/bnb-rug-checker/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/blixtrade/bnb-rug-checker"
+  },
+  "support": "https://github.com/blixtrade/bnb-rug-checker/issues",
+  "license": "MIT",
+  "keywords": [
+    "crypto",
+    "mcp",
+    "defi",
+    "blixtrade"
+  ],
+  "server": {
+    "type": "node",
+    "entry_point": "bin/bnb-rug-check.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/bin/bnb-rug-check.js",
+        "--mcp"
+      ]
+    }
+  },
+  "compatibility": {
+    "runtimes": {
+      "node": ">=18.0.0"
+    }
+  }
+}
