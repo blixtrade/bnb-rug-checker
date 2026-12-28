@@ -98,6 +98,15 @@ export function buildMcpTools({ gatherData = gather } = {}) {
   ];
 }
 
+function numericOption(args, key, fallback) {
+  const value = args[key];
+  if (value === undefined) return fallback;
+  if (typeof value !== "string" || !value.trim()) {
+    throw new Error(`Option --${key} requires a numeric value.`);
+  }
+  return Number(value);
+}
+
 export async function run(argv, {
   gatherData = gather,
   log = console.log,
@@ -116,21 +125,21 @@ export async function run(argv, {
   }
   if (args.help) { log(HELP); exit(0); return []; }
 
+  const failOn = numericOption(args, "fail-on", 60);
+  if (!Number.isFinite(failOn) || failOn < 0 || failOn > 100) {
+    throw new Error(`Invalid --fail-on value "${args["fail-on"]}". Expected a number from 0 to 100.`);
+  }
+  const concurrency = numericOption(args, "concurrency", 3);
+  if (!Number.isInteger(concurrency) || concurrency < 1 || concurrency > 10) {
+    throw new Error(`Invalid --concurrency value "${args.concurrency}". Expected integer 1-10.`);
+  }
+
   const batchPath = args["batch-file"];
   if (batchPath !== undefined && (typeof batchPath !== "string" || !batchPath)) {
     throw new Error("Option --batch-file requires a <path>.");
   }
   const addresses = [...args._, ...(batchPath === undefined ? [] : readBatchFile(batchPath))];
   if (!addresses.length) { log(HELP); exit(1); return []; }
-
-  const failOn = args["fail-on"] !== undefined ? Number(args["fail-on"]) : 60;
-  if (!Number.isFinite(failOn) || failOn < 0 || failOn > 100) {
-    throw new Error(`Invalid --fail-on value "${args["fail-on"]}". Expected a number from 0 to 100.`);
-  }
-  const concurrency = args.concurrency !== undefined ? Number(args.concurrency) : 3;
-  if (!Number.isInteger(concurrency) || concurrency < 1 || concurrency > 10) {
-    throw new Error(`Invalid --concurrency value "${args.concurrency}". Expected integer 1-10.`);
-  }
   for (const addr of addresses) {
     if (!isEvmAddress(addr)) throw new Error(`"${addr}" is not a valid EVM token address.`);
   }
