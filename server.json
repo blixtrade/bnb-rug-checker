@@ -3,7 +3,7 @@
   "name": "io.github.blixtrade/bnb-rug-checker",
   "title": "BNB Smart Chain (BSC) Rug Checker MCP Server",
   "description": "Zero-key BNB Chain (BSC) & Four.meme rug pull, honeypot & tax scanner MCP server.",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "websiteUrl": "https://blixtrade.github.io/bnb-rug-checker/",
   "repository": {
     "url": "https://github.com/blixtrade/bnb-rug-checker",
@@ -14,7 +14,7 @@
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
       "identifier": "bnb-rug-checker",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "runtimeHint": "npx",
       "transport": {
         "type": "stdio"

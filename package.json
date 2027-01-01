@@ -1,6 +1,6 @@
 {
   "name": "bnb-rug-checker",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Rug pull and honeypot scanner for BNB Smart Chain (BSC / BEP-20) and Four.meme tokens: simulated buy/sell tax, mint, proxy, blacklist, LP lock, with a 0-100 risk score.",
   "type": "module",
   "bin": {

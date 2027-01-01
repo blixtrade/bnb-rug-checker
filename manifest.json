@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "bnb-rug-checker",
   "display_name": "BNB Chain Rug Checker MCP",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Zero-key BNB Chain (BSC) & Four.meme rug pull, honeypot & tax scanner MCP server.",
   "author": {
     "name": "Blix Trade",
